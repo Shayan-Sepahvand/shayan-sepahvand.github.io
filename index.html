@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Shayan Sepahvand</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shayan Sepahvand, PhD candidate in Mechanical Engineering at Toronto Metropolitan University. Aerial manipulation, visual servoing, force control and autonomous landing.">
+  <link rel="icon" href="assets/drone.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/Inter.woff2") format("woff2")}
+    :root{
+      --navy:#14263f;
+      --ink:#1f2937;
+      --muted:#5b6472;
+      --line:#e3e7ee;
+      --accent:#1d4ed8;
+      --accent-soft:#eef3ff;
+      --chip:#0f766e;
+      --bg:#ffffff;
+      --bg-alt:#f6f8fb;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    /* ---------- top bar ---------- */
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+    .topbar-inner{max-width:1060px;margin:0 auto;padding:12px 24px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+    .brand{font-weight:800;letter-spacing:.2px;color:var(--navy);font-size:17px}
+    .brand:hover{text-decoration:none}
+    .topnav{display:flex;gap:16px;flex-wrap:wrap;font-size:14.5px;font-weight:500}
+    .topnav a{color:var(--muted)}
+    .topnav a:hover{color:var(--accent);text-decoration:none}
+    /* ---------- layout ---------- */
+    .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+    section{padding:44px 0;border-bottom:1px solid var(--line)}
+    section.alt{background:var(--bg-alt)}
+    .kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+    h2{font-size:26px;margin:0 0 18px;color:var(--navy);font-weight:800;letter-spacing:-.01em}
+    h3{font-size:18px;margin:0 0 10px;color:var(--navy);font-weight:700}
+    /* ---------- hero ---------- */
+    header.hero{padding:64px 0 50px;background:linear-gradient(180deg,#f2f6ff 0%,#ffffff 100%);border-bottom:1px solid var(--line)}
+    .hero-grid{display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap}
+    .hero-photo{width:190px;height:190px;border-radius:14px;object-fit:cover;border:1px solid var(--line);background:#dbe3f0;flex:0 0 auto}
+    .hero-body{flex:1;min-width:280px}
+    .hero-name{font-size:40px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:0 0 6px}
+    .hero-role{font-size:19px;font-weight:600;color:var(--ink);margin:0 0 4px}
+    .hero-aff{font-size:16px;color:var(--muted);margin:0 0 6px}
+    .hero-mail{font-size:15px;color:var(--muted);margin:0 0 18px}
+    .pills{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--navy)}
+    .pill:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+    .hero-interest{margin:22px 0 0;font-size:16.5px;max-width:640px}
+    .hero-interest b{color:var(--navy)}
+    /* ---------- about ---------- */
+    .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:36px}
+    .factlist{margin:0;padding:0;list-style:none}
+    .factlist li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+    .factlist b{display:block;color:var(--navy)}
+    /* ---------- interests cards ---------- */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .card{border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;background:#fff}
+    .card h3{font-size:15.5px;margin-bottom:6px}
+    .card p{margin:0;font-size:14.5px;color:var(--muted)}
+    /* ---------- news ---------- */
+    .news{display:grid;grid-template-columns:74px 1fr;row-gap:14px;column-gap:18px}
+    .news .when{font-weight:700;color:var(--accent);font-size:14.5px;padding-top:2px}
+    .news .what{margin:0;font-size:15.5px}
+    /* ---------- publications ---------- */
+    .pubyear{margin:26px 0 10px;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--accent-soft);padding-bottom:6px}
+    .pubyear:first-of-type{margin-top:8px}
+    .pub{padding:14px 0;border-bottom:1px solid var(--line)}
+    .pub-title{font-size:16.5px;font-weight:700;color:var(--navy);margin:0 0 3px}
+    .pub-authors{font-size:14.5px;color:var(--muted);margin:0 0 5px}
+    .pub-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+    .badge{display:inline-block;padding:2px 10px;border-radius:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+    .badge.conf{background:var(--accent-soft);color:var(--accent)}
+    .badge.jour{background:#e7f6f3;color:var(--chip)}
+    .pub-links{display:inline-flex;gap:12px;font-size:13.5px;font-weight:600}
+    details.bib{margin-top:8px}
+    details.bib summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600;user-select:none}
+    details.bib pre{background:var(--bg-alt);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12.5px;overflow-x:auto;line-height:1.5}
+    .under-review{margin-top:20px;font-size:14.5px;color:var(--muted);background:var(--bg-alt);border:1px dashed var(--line);border-radius:10px;padding:12px 16px}
+    /* ---------- timeline (education & experience) ---------- */
+    .timeline{display:grid;grid-template-columns:150px 1fr;row-gap:4px;column-gap:26px}
+    .timeline .when{font-weight:700;color:var(--navy);font-size:14.5px;padding-top:2px}
+    .item{padding:10px 0 14px;border-bottom:1px dashed var(--line)}
+    .item:last-child{border-bottom:none}
+    .item .title{font-weight:700;color:var(--navy);font-size:16px;margin:0 0 2px}
+    .item .place{font-size:14.5px;color:var(--accent);font-weight:600;margin:0 0 4px}
+    .item p{margin:0;font-size:14.5px;color:var(--muted)}
+    /* ---------- two column lists ---------- */
+    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+    ul.plain{margin:0;padding:0;list-style:none}
+    ul.plain li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+    ul.plain li:last-child{border-bottom:none}
+    .award{display:flex;justify-content:space-between;gap:16px}
+    .award .yr{color:var(--muted);font-weight:600;white-space:nowrap}
+    /* ---------- footer ---------- */
+    footer{padding:30px 0 40px;color:var(--muted);font-size:13.5px}
+    footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    /* ---------- responsive ---------- */
+    @media (max-width:820px){
+      .about-grid{grid-template-columns:1fr}
+      .twocol{grid-template-columns:1fr}
+      .timeline{grid-template-columns:1fr}
+      .timeline .when{padding-top:0;margin-bottom:2px}
+      .hero-name{font-size:32px}
+      section{padding:34px 0}
+    }
+    /* Keep navigation targets and media usable on narrow screens. */
+    html{scroll-padding-top:var(--bar-height,55px)}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .hero-photo{object-position:50% 28%;background:white}
+    .hero-body,.about-grid>div,.twocol>div,.item{min-width:0}
+    .hero-mail a{color:inherit}
+    .pub-links{flex-wrap:wrap;row-gap:6px}
+    .pub-title,.pub-authors,.badge,.pub-meta,.item,.card,.plain li{overflow-wrap:anywhere}
+    .timeline .when{padding-top:11px}
+    .bib .copy{font:600 13.5px Inter,sans-serif;color:var(--accent);padding:6px 12px;border:1px solid var(--line);background:white;border-radius:7px;cursor:pointer}
+    .bib .copy:hover{border-color:var(--accent)}
+    details.bib pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+    .media-view{padding:0;border:0;border-radius:12px;width:min(92vw,860px);max-height:94dvh;color:var(--ink)}
+    .media-view::backdrop{background:rgba(12,25,45,.78)}
+    .media-head{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 20px}
+    .media-head h3{margin:0;line-height:1.35}
+    .media-head button{font:600 14px Inter,sans-serif;color:var(--accent);border:1px solid var(--line);border-radius:999px;background:white;cursor:pointer;padding:7px 14px}
+    .media-view video,.media-view img{width:100%;max-height:65dvh;object-fit:contain;display:block}
+    .media-view video{background:#0d192e}
+    .media-view p{margin:0;padding:14px 20px;font-size:15px}
+    [hidden]{display:none!important}
+    body:has(dialog[open]){overflow:hidden}
+    @media(max-width:920px){
+      .topbar-inner{row-gap:6px}
+      .topnav{row-gap:5px}
+    }
+    @media(max-width:820px){
+      .timeline .when{padding-top:8px}
+      .timeline .item{padding-top:0}
+    }
+    @media(max-width:595px){
+      .topbar-inner{padding:10px 20px}
+      .topnav{gap:6px 14px;font-size:14px}
+      .wrap{padding-inline:20px}
+      header.hero{padding:34px 0}
+      .hero-grid{gap:18px}
+      .hero-body{flex-basis:100%}
+      .hero-photo{width:152px;height:152px}
+      .hero-name{line-height:1.25;font-size:clamp(1.63rem,6.85vw,2rem);margin-bottom:12px}
+      .hero-role{font-size:18px;line-height:1.45}
+      .hero-aff{margin-top:7px}
+      .hero-mail{overflow-wrap:anywhere}
+      .news{grid-template-columns:46px 1fr;column-gap:12px}
+      .card{min-width:0}
+      .cards{grid-template-columns:1fr}
+      .award{flex-wrap:wrap;gap:2px 10px}
+      .pills{gap:8px}
+      .pill{padding:7px 12px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">Shayan Sepahvand</a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#service">Service</a>
+      <a href="assets/Shayan-Sepahvand-CV.pdf">CV</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <img class="hero-photo" src="assets/shayan.png" width="190" height="190" alt="Shayan Sepahvand">
+    <div class="hero-body">
+      <h1 class="hero-name">Shayan Sepahvand, M.A.Sc.</h1>
+      <p class="hero-role">PhD Candidate in Mechanical Engineering</p>
+      <p class="hero-aff">Toronto Metropolitan University, Toronto, Canada</p>
+      <p class="hero-mail"><a href="mailto:shayan.sepahvand@torontomu.ca" aria-label="Email Shayan Sepahvand">shayan.sepahvand [at] torontomu [dot] ca</a></p>
+      <div class="pills">
+        <a class="pill" href="https://scholar.google.com/citations?user=rj90IiIAAAAJ&amp;hl=en">Google Scholar</a>
+        <a class="pill" href="https://github.com/Shayan-Sepahvand">GitHub</a>
+        <a class="pill" href="https://www.linkedin.com/in/shayan-sepahvand-ba9977176/">LinkedIn</a>
+        <a class="pill" href="https://orcid.org/0000-0001-7023-3326">ORCID</a>
+        <a class="pill" href="https://www.researchgate.net/profile/Shayan-Sepahvand">ResearchGate</a>
+        <a class="pill" href="assets/Shayan-Sepahvand-CV.pdf" download>CV (PDF)</a>
+      </div>
+      <p class="hero-interest">I study how <b>aerial robots</b> use <b>vision and force feedback</b> to interact with their surroundings. My work ranges from guiding a quadrotor toward a moving target to turning a valve with two flexible robotic arms.</p>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <p class="kicker">About</p>
+    <h2>About me</h2>
+    <div class="about-grid">
+      <div>
+        <p>I am a PhD candidate in the <a href="https://www.torontomu.ca/rmal/">Robotics, Mechatronics and Automation Laboratory</a> at Toronto Metropolitan University, supervised by Prof. Farrokh Janabi-Sharifi and co-supervised by Prof. Farhad Aghili. I earned my master’s degree in Electrical Engineering at Shahid Beheshti University, where I studied nonlinear control systems.</p>
+        <p>My doctoral research began with a question about flight. How can a drone follow a moving vehicle when the target changes speed or the drone carries a different payload? I developed an image-based visual servoing controller that uses a self-organizing neural network to compensate for these changes.</p>
+        <p>Contact adds a second challenge. When a drone presses a tool against a surface, the reaction force moves the aircraft and changes the camera view. I build <a href="assets/manipulator.webp" data-media="prototype">tendon-driven aerial manipulators</a> and design controllers that keep the tool aligned while regulating the contact force. I test these methods in simulation and in flight.</p>
+      </div>
+      <div>
+        <h3>At a glance</h3>
+        <ul class="factlist">
+          <li><b>Research</b>Aerial manipulation, visual servoing and force control</li>
+          <li><b>Doctorate</b>Mechanical Engineering at Toronto Metropolitan University, expected February 2027</li>
+          <li><b>Publications</b><a href="#publications">Journal articles and conference papers</a> on robotics, vision and nonlinear control</li>
+          <li><b>Teaching</b>Graduate robotics lectures and undergraduate engineering labs at TMU</li>
+          <li><b>Fieldwork</b>Drone experiments in Crofton, British Columbia, with the RMAL team</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="alt">
+  <div class="wrap">
+    <p class="kicker">Research</p>
+    <h2>Research interests</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Aerial manipulation</h3>
+        <p>How can a drone coordinate two flexible arms to <a href="assets/valve.mp4" data-media="valve">grip and turn a valve</a> without losing contact?</p>
+      </div>
+      <div class="card">
+        <h3>Visual servoing</h3>
+        <p>I use image features and neural networks to guide a quadrotor as it <a href="assets/tracking.mp4" data-media="tracking">tracks a moving vehicle</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Vision and force control</h3>
+        <p>I combine a tool-mounted camera with a force sensor to <a href="https://arxiv.org/abs/2604.18961">follow a surface</a> as the aircraft moves.</p>
+      </div>
+      <div class="card">
+        <h3>Autonomous landing</h3>
+        <p>I combine depth images, visual SLAM and fuzzy logic to <a href="assets/landing.mp4" data-media="landing">select a landing site</a> without GPS.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <p class="kicker">News</p>
+    <h2>Recent news</h2>
+    <div class="news">
+      <div class="when">2026</div><p class="what">Our paper on <a href="https://doi.org/10.1016/j.mechmachtheory.2026.106706">valve turning with a dual-arm aerial manipulator</a> appeared in <b>Mechanism and Machine Theory</b>.</p>
+      <div class="when">2026</div><p class="what">I presented my research at the <b>Toronto Robotics Conference</b> in July.</p>
+      <div class="when">2026</div><p class="what">Our <a href="https://arxiv.org/abs/2602.18684">study of dynamic coupling between a drone and its arm</a> appeared in the proceedings of <b>ICUAS 2026</b>.</p>
+      <div class="when">2026</div><p class="what">I exhibited with the RMAL team at <a href="https://www.torontomu.ca/rmal/news/">DiscoveryX</a> in Toronto in April.</p>
+      <div class="when">2025</div><p class="what">After field experiments in Crofton, British Columbia, our team presented the results at the <b>Symposium on AI-Enabled Aerial Robotics and Mobility</b> at the University of Victoria.</p>
+      <div class="when">2025</div><p class="what">Our work on <a href="https://doi.org/10.1109/ICUAS65942.2025.11007902">visual servoing with learned keypoints</a> appeared at <b>ICUAS</b>, and our <a href="https://doi.org/10.1109/DASC66011.2025.11257215">autonomous landing experiments</a> appeared at <b>DASC</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="publications" class="alt">
+  <div class="wrap">
+    <p class="kicker">Publications</p>
+    <h2>Selected publications</h2>
+    <div class="pubyear">2026</div>
+    <div class="pub">
+      <p class="pub-title">Valve Turning for Dual-Arm Tendon-Driven Aerial Continuum Manipulators</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Farhad Aghili, Farrokh Janabi-Sharifi</p>
+      <div class="pub-meta">
+        <span class="badge jour">Mechanism and Machine Theory</span><span class="pub-meta-note">vol. 232, article 106706</span>
+        <span class="pub-links"><a href="https://doi.org/10.1016/j.mechmachtheory.2026.106706">DOI</a><a href="https://github.com/Shayan-Sepahvand/DACM_Valve">Results</a><a href="assets/valve.mp4" data-media="valve">Video</a><a href="assets/manipulator.webp" data-media="prototype">Prototype</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@article{Sepahvand2026ValveTurning,
+  author        = {Sepahvand, Shayan and Aghili, Farhad and Janabi-Sharifi, Farrokh},
+  title         = {Valve Turning for Dual-Arm Tendon-Driven Aerial Continuum Manipulators},
+  journal       = {Mechanism and Machine Theory},
+  volume        = {232},
+  pages         = {106706},
+  year          = {2026},
+  doi           = {10.1016/j.mechmachtheory.2026.106706}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+    <div class="pub">
+      <p class="pub-title">Systematic Analysis of Coupling Effects on Closed-Loop and Open-Loop Performance in Aerial Continuum Manipulators</p>
+      <p class="pub-authors">Niloufar Amiri, <b>Shayan Sepahvand</b>, Iraj Mantegh, Farrokh Janabi-Sharifi</p>
+      <div class="pub-meta">
+        <span class="badge conf">ICUAS 2026</span><span class="pub-meta-note">pp. 1184–1191</span>
+        <span class="pub-links"><a href="https://doi.org/10.1109/ICUAS69441.2026.11598604">DOI</a><a href="https://arxiv.org/abs/2602.18684">arXiv</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@inproceedings{Amiri2026Coupling,
+  author        = {Amiri, Niloufar and Sepahvand, Shayan and Mantegh, Iraj and Janabi-Sharifi, Farrokh},
+  title         = {Systematic Analysis of Coupling Effects on Closed-Loop and Open-Loop Performance in Aerial Continuum Manipulators},
+  booktitle     = {2026 International Conference on Unmanned Aircraft Systems (ICUAS)},
+  pages         = {1184--1191},
+  year          = {2026},
+  doi           = {10.1109/ICUAS69441.2026.11598604}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+    <div class="pub">
+      <p class="pub-title">AI-Enabled Image-Based Hybrid Vision/Force Control of Tendon-Driven Aerial Continuum Manipulators</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Farrokh Janabi-Sharifi, Farhad Aghili</p>
+      <div class="pub-meta">
+        <span class="badge conf">arXiv preprint</span><span class="pub-meta-note">2604.18961</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2604.18961">arXiv</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@misc{Sepahvand2026HybridVisionForce,
+  author        = {Sepahvand, Shayan and Janabi-Sharifi, Farrokh and Aghili, Farhad},
+  title         = {{AI}-Enabled Image-Based Hybrid Vision/Force Control of Tendon-Driven Aerial Continuum Manipulators},
+  howpublished  = {arXiv preprint arXiv:2604.18961},
+  eprint        = {2604.18961},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2604.18961},
+  year          = {2026},
+  doi           = {10.48550/arXiv.2604.18961}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+
+    <div class="pubyear">2025</div>
+    <div class="pub">
+      <p class="pub-title">Deep Visual Servoing of an Aerial Robot Using Keypoint Feature Extraction</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Niloufar Amiri, Farrokh Janabi-Sharifi</p>
+      <div class="pub-meta">
+        <span class="badge conf">ICUAS 2025</span><span class="pub-meta-note">pp. 37–43</span>
+        <span class="pub-links"><a href="https://doi.org/10.1109/ICUAS65942.2025.11007902">DOI</a><a href="https://arxiv.org/abs/2503.23171">arXiv</a><a href="https://www.youtube.com/watch?v=Dd2Her8Ly-E">Video</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@inproceedings{Sepahvand2025Keypoints,
+  author        = {Sepahvand, Shayan and Amiri, Niloufar and Janabi-Sharifi, Farrokh},
+  title         = {Deep Visual Servoing of an Aerial Robot Using Keypoint Feature Extraction},
+  booktitle     = {2025 International Conference on Unmanned Aircraft Systems (ICUAS)},
+  pages         = {37--43},
+  year          = {2025},
+  doi           = {10.1109/ICUAS65942.2025.11007902}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+    <div class="pub">
+      <p class="pub-title">Experimental Study of Autonomous UAV Landing in Using Fuzzy Logic and RGBD-Enhanced Visual SLAM</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Masoud Latifinavid, Farrokh Janabi-Sharifi, Iraj Mantegh, Farhad Aghili</p>
+      <div class="pub-meta">
+        <span class="badge conf">DASC 2025</span><span class="pub-meta-note">pp. 1–7</span>
+        <span class="pub-links"><a href="https://doi.org/10.1109/DASC66011.2025.11257215">DOI</a><a href="https://github.com/Shayan-Sepahvand/quadrotor_landing">Code</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@inproceedings{Sepahvand2025LandingExperiments,
+  author        = {Sepahvand, Shayan and Latifinavid, Masoud and Janabi-Sharifi, Farrokh and Mantegh, Iraj and Aghili, Farhad},
+  title         = {Experimental Study of Autonomous {UAV} Landing in Using Fuzzy Logic and {RGBD}-Enhanced Visual {SLAM}},
+  booktitle     = {2025 AIAA DATC/IEEE 44th Digital Avionics Systems Conference (DASC)},
+  pages         = {1--7},
+  year          = {2025},
+  doi           = {10.1109/DASC66011.2025.11257215}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+
+    <div class="pubyear">2024</div>
+    <div class="pub">
+      <p class="pub-title">Robust Image-based Visual Servoing of an Aerial Robot Using Self-organizing Neural Networks</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Farrokh Janabi-Sharifi, Houman Masnavi, Farhad Aghili, Niloufar Amiri</p>
+      <div class="pub-meta">
+        <span class="badge jour">International Journal of Control, Automation, and Systems</span><span class="pub-meta-note">vol. 22, no. 12, pp. 3762–3776</span>
+        <span class="pub-links"><a href="https://doi.org/10.1007/s12555-024-0367-5">DOI</a><a href="https://github.com/Shayan-Sepahvand/ROS-IBVS">Code</a><a href="assets/tracking.mp4" data-media="tracking">Video</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@article{Sepahvand2024NeuralIBVS,
+  author        = {Sepahvand, Shayan and Janabi-Sharifi, Farrokh and Masnavi, Houman and Aghili, Farhad and Amiri, Niloufar},
+  title         = {Robust Image-based Visual Servoing of an Aerial Robot Using Self-organizing Neural Networks},
+  journal       = {International Journal of Control, Automation, and Systems},
+  volume        = {22},
+  number        = {12},
+  pages         = {3762--3776},
+  year          = {2024},
+  doi           = {10.1007/s12555-024-0367-5}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+    <div class="pub">
+      <p class="pub-title">A Novel Fuzzy Image-Based UAV Landing Using RGBD Data and Visual SLAM</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Niloufar Amiri, Houman Masnavi, Iraj Mantegh, Farrokh Janabi-Sharifi</p>
+      <div class="pub-meta">
+        <span class="badge jour">Drones</span><span class="pub-meta-note">vol. 8, no. 10, article 594</span>
+        <span class="pub-links"><a href="https://doi.org/10.3390/drones8100594">DOI</a><a href="https://github.com/Shayan-Sepahvand/quadrotor_landing">Code</a><a href="assets/landing.mp4" data-media="landing">Simulation</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@article{Sepahvand2024FuzzyLanding,
+  author        = {Sepahvand, Shayan and Amiri, Niloufar and Masnavi, Houman and Mantegh, Iraj and Janabi-Sharifi, Farrokh},
+  title         = {A Novel Fuzzy Image-Based {UAV} Landing Using {RGBD} Data and Visual {SLAM}},
+  journal       = {Drones},
+  volume        = {8},
+  number        = {10},
+  pages         = {594},
+  year          = {2024},
+  doi           = {10.3390/drones8100594}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+    <div class="pub">
+      <p class="pub-title">Image-to-Joint Inverse Kinematic of a Supportive Continuum Arm Using Deep Learning</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Guanghui Wang, Farrokh Janabi-Sharifi</p>
+      <div class="pub-meta">
+        <span class="badge conf">CRV 2024</span>
+        <span class="pub-links"><a href="https://doi.org/10.21428/d82e957c.d8706a7c">DOI</a><a href="https://arxiv.org/abs/2405.20248">arXiv</a><a href="https://github.com/Shayan-Sepahvand/CCR-IK">Dataset</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@inproceedings{Sepahvand2024ContinuumIK,
+  author        = {Sepahvand, Shayan and Wang, Guanghui and Janabi-Sharifi, Farrokh},
+  title         = {Image-to-Joint Inverse Kinematic of a Supportive Continuum Arm Using Deep Learning},
+  booktitle     = {Proceedings of the 21st Conference on Robots and Vision (CRV)},
+  year          = {2024},
+  doi           = {10.21428/d82e957c.d8706a7c}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+
+    <div class="pubyear">2023</div>
+    <div class="pub">
+      <p class="pub-title">Robust Controller Design for a Class of MIMO Nonlinear Systems Using TOPSIS Function-Link Fuzzy Cerebellar Model Articulation Controller and Interval Type-2 Fuzzy Compensator</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Niloufar Amiri, Mahdi Pourgholi, Vahid Fakhari</p>
+      <div class="pub-meta">
+        <span class="badge jour">Iranian Journal of Fuzzy Systems</span><span class="pub-meta-note">vol. 20, no. 5, pp. 89–107</span>
+        <span class="pub-links"><a href="https://doi.org/10.22111/ijfs.2023.43250.7618">DOI</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@article{Sepahvand2023MIMO,
+  author        = {Sepahvand, Shayan and Amiri, Niloufar and Pourgholi, Mahdi and Fakhari, Vahid},
+  title         = {Robust Controller Design for a Class of {MIMO} Nonlinear Systems Using {TOPSIS} Function-Link Fuzzy Cerebellar Model Articulation Controller and Interval Type-2 Fuzzy Compensator},
+  journal       = {Iranian Journal of Fuzzy Systems},
+  volume        = {20},
+  number        = {5},
+  pages         = {89--107},
+  year          = {2023},
+  doi           = {10.22111/ijfs.2023.43250.7618}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+    <div class="pub">
+      <p class="pub-title">Adaptive Sliding Mode Control for Coupled Aerial Manipulation Systems: Dynamics, Design, and Simulation Analysis</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b></p>
+      <div class="pub-meta">
+        <span class="badge conf">NRC AI for Logistics 2023</span><span class="pub-meta-note">Conference abstract</span>
+        <span class="pub-links"><a href="https://publications.gc.ca/collections/collection_2023/cnrc-nrc/NR16-424-2023-eng.pdf#page=28">Abstract</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@inproceedings{Sepahvand2023AdaptiveSliding,
+  author        = {Sepahvand, Shayan},
+  title         = {Adaptive Sliding Mode Control for Coupled Aerial Manipulation Systems: Dynamics, Design, and Simulation Analysis},
+  booktitle     = {Artificial Intelligence for Logistics Program Conference},
+  publisher     = {National Research Council Canada},
+  note          = {Conference abstract, Ottawa, Canada},
+  url           = {https://publications.gc.ca/collections/collection_2023/cnrc-nrc/NR16-424-2023-eng.pdf#page=28},
+  year          = {2023}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+
+    <div class="pubyear">2021</div>
+    <div class="pub">
+      <p class="pub-title">Motion Control of a Caterpillar Robot Using Optimized Feedback Linearization and Sliding Mode Controllers</p>
+      <p class="pub-authors">Niloufar Amiri, Vahid Fakhari, <b>Shayan Sepahvand</b></p>
+      <div class="pub-meta">
+        <span class="badge jour">International Journal of Dynamics and Control</span><span class="pub-meta-note">vol. 9, pp. 1107–1116</span>
+        <span class="pub-links"><a href="https://doi.org/10.1007/s40435-020-00736-6">DOI</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@article{Amiri2021Caterpillar,
+  author        = {Amiri, Niloufar and Fakhari, Vahid and Sepahvand, Shayan},
+  title         = {Motion Control of a Caterpillar Robot Using Optimized Feedback Linearization and Sliding Mode Controllers},
+  journal       = {International Journal of Dynamics and Control},
+  volume        = {9},
+  pages         = {1107--1116},
+  year          = {2021},
+  doi           = {10.1007/s40435-020-00736-6}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+
+    <div class="pubyear">2019</div>
+    <div class="pub">
+      <p class="pub-title">An Adaptive Fuzzy Cerebellar Model Articulation Controller for Synchronization of Chaotic Systems</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Mahdi Pourgholi</p>
+      <div class="pub-meta">
+        <span class="badge conf">ICCIA 2019</span><span class="pub-meta-note">pp. 1–6</span>
+        <span class="pub-links"><a href="https://doi.org/10.1109/ICCIA49288.2019.9030847">DOI</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@inproceedings{Sepahvand2019Synchronization,
+  author        = {Sepahvand, Shayan and Pourgholi, Mahdi},
+  title         = {An Adaptive Fuzzy Cerebellar Model Articulation Controller for Synchronization of Chaotic Systems},
+  booktitle     = {2019 6th International Conference on Control, Instrumentation and Automation (ICCIA)},
+  pages         = {1--6},
+  year          = {2019},
+  doi           = {10.1109/ICCIA49288.2019.9030847}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+    <div class="pub">
+      <p class="pub-title">A Modification on Stochastic Approximation Algorithm with Expanding Truncations for Estimation of NARX Systems</p>
+      <p class="pub-authors"><b>Shayan Sepahvand</b>, Mostafa Abedi, Mahdi Pourgholi</p>
+      <div class="pub-meta">
+        <span class="badge conf">ICEE 2019</span><span class="pub-meta-note">pp. 925–928</span>
+        <span class="pub-links"><a href="https://doi.org/10.1109/IRANIANCEE.2019.8786563">DOI</a></span>
+      </div>
+      <details class="bib"><summary>BibTeX</summary>
+<pre>@inproceedings{Sepahvand2019NARX,
+  author        = {Sepahvand, Shayan and Abedi, Mostafa and Pourgholi, Mahdi},
+  title         = {A Modification on Stochastic Approximation Algorithm with Expanding Truncations for Estimation of {NARX} Systems},
+  booktitle     = {2019 27th Iranian Conference on Electrical Engineering (ICEE)},
+  pages         = {925--928},
+  year          = {2019},
+  doi           = {10.1109/IRANIANCEE.2019.8786563}
+}</pre><button type="button" class="copy" aria-live="polite" hidden>Copy BibTeX</button></details>
+    </div>
+
+    <div class="under-review">See my <a href="https://scholar.google.com/citations?user=rj90IiIAAAAJ&amp;hl=en">Google Scholar profile</a> for citation records, browse the <a href="https://github.com/Shayan-Sepahvand/Shayan-Sepahvand/blob/main/PROJECTS.md">project code and demonstrations</a>, or <a href="assets/publications.bib" download>download the complete BibTeX file</a>.</div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <p class="kicker">Education</p>
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="when">2023 – present</div>
+      <div class="item">
+        <p class="title">PhD candidate in Mechanical Engineering</p>
+        <p class="place">Toronto Metropolitan University, Toronto, Canada</p>
+        <p>My dissertation examines robust motion and interaction control of aerial robotic systems. My supervisors are Prof. Farrokh Janabi-Sharifi and Prof. Farhad Aghili.</p>
+      </div>
+      <div class="when">2017 – 2019</div>
+      <div class="item">
+        <p class="title">M.A.Sc. in Electrical Engineering, Control Systems</p>
+        <p class="place">Shahid Beheshti University, Tehran, Iran</p>
+        <p>I developed adaptive controllers for trajectory tracking in nonlinear systems under the supervision of Prof. Mahdi Pourgholi.</p>
+      </div>
+      <div class="when">2012 – 2016</div>
+      <div class="item">
+        <p class="title">B.A.Sc. in Electrical Engineering, Control Systems</p>
+        <p class="place">Petroleum University of Technology, Ahwaz, Iran</p>
+        <p>For my final project, I designed a fractional-order PID controller to regulate the liquid level in a process tank.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <p class="kicker">Experience</p>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="when">Jan 2023 – present</div>
+      <div class="item">
+        <p class="title">Research Assistant</p>
+        <p class="place">Robotics, Mechatronics and Automation Laboratory, Toronto Metropolitan University</p>
+        <p>I build flexible arms using Nitinol backbones, Kevlar tendons and Dynamixel actuators. I integrate cameras and force sensors, implement controllers in ROS and evaluate them through simulation and flight tests.</p>
+      </div>
+      <div class="when">2023 – 2026</div>
+      <div class="item">
+        <p class="title">Teaching Assistant</p>
+        <p class="place">Toronto Metropolitan University, Toronto, Canada</p>
+        <p>I supported engineering courses in real-time control, robotics, system modelling, programming and mechatronics.</p>
+      </div>
+      <div class="when">Sep 2017 – Nov 2019</div>
+      <div class="item">
+        <p class="title">Control Engineering Intern and Graduate Researcher</p>
+        <p class="place">IOOC and Shahid Beheshti University, Tehran, Iran</p>
+        <p>I modelled multivariable systems and compared how accurately nonlinear controllers tracked a reference trajectory as model parameters changed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="wrap">
+    <p class="kicker">Awards</p>
+    <h2>Awards and honors</h2>
+    <ul class="plain">
+      <li class="award"><span><b>Toronto Metropolitan Graduate Scholarship</b>, Toronto Metropolitan University</span><span class="yr">2025 – 2027</span></li>
+      <li class="award"><span><b>MIE Graduate Excellence Award</b>, Toronto Metropolitan University</span><span class="yr">2025 – 2026</span></li>
+      <li class="award"><span><b>International Student Scholarship</b>, Toronto Metropolitan University</span><span class="yr">2023 – 2024</span></li>
+      <li class="award"><span><b>Travel Funding Grant</b>, TU Dresden, Germany</span><span class="yr">2022 – 2023</span></li>
+      <li class="award"><span><b>Ranked second</b> in the master’s control engineering cohort at Shahid Beheshti University</span><span class="yr">2019</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="teaching" class="alt">
+  <div class="wrap">
+    <p class="kicker">Teaching</p>
+    <h2>Teaching</h2>
+    <div class="twocol">
+      <div>
+        <h3>Courses and mentorship at TMU</h3>
+        <ul class="plain">
+          <li>I gave guest lectures in <b>Graduate Robotics (ME8130)</b> in fall 2024 and fall 2025.</li>
+          <li>I supported courses in <b>real-time control, system identification and mechatronics</b>.</li>
+          <li>I <a href="https://www.torontomu.ca/rmal/people/">mentored students</a> working on continuum arm kinematics, visual servoing with human keypoints and reinforcement learning for aerial manipulation.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Talks and presentations</h3>
+        <ul class="plain">
+          <li><b>Toronto Robotics Conference</b>, Toronto, July 2026</li>
+          <li><b>Symposium on AI-Enabled Aerial Robotics and Mobility</b>, University of Victoria, September 2025</li>
+          <li><a href="https://www.torontomu.ca/content/dam/rmal/TMU_INRIA_Collaborative_Workshop.pdf">Interaction Control of Aerial Continuum Manipulation Systems</a>, TMU–Inria Collaborative Workshop, 2025</li>
+          <li><a href="https://www.torontomu.ca/content/dam/rmal/AI4Logistics2024.pdf">Localization of the Aerial Vehicles Using ORB-SLAM3</a>, AI4Logistics Winter Workshop, 2024</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="service">
+  <div class="wrap">
+    <p class="kicker">Service</p>
+    <h2>Reviewing and service</h2>
+    <div class="twocol">
+      <div>
+        <h3>Conference and laboratory service</h3>
+        <ul class="plain">
+          <li>Reviewer for the IEEE International Conference on Robotics and Automation (<b>ICRA</b>)</li>
+          <li>Website designer for the <a href="https://www.torontomu.ca/rmal/">Robotics, Mechatronics and Automation Laboratory</a> at Toronto Metropolitan University</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Journal reviewing</h3>
+        <ul class="plain">
+          <li>IEEE Transactions on Automation Science and Engineering</li>
+          <li>IEEE Transactions on Industrial Electronics</li>
+          <li>IEEE Robotics and Automation Letters</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap">
+    <p class="kicker">Contact</p>
+    <h2>Contact</h2>
+    <p>Robotics, Mechatronics and Automation Laboratory, Toronto Metropolitan University, Toronto, Ontario, Canada.<br>
+    <a href="mailto:shayan.sepahvand@torontomu.ca">shayan.sepahvand [at] torontomu [dot] ca</a></p>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <span>Shayan Sepahvand. Last updated December 2026.</span>
+    <span><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+<dialog class="media-view" aria-labelledby="media-title">
+  <div class="media-head">
+    <h3 id="media-title"></h3>
+    <button type="button">Close</button>
+  </div>
+  <video playsinline controls preload="none" aria-labelledby="media-title" aria-describedby="media-text" hidden></video>
+  <img alt="Quadrotor fitted with two flexible tendon-driven arms below its frame" hidden>
+  <p id="media-text"></p>
+</dialog>
+<script>
+  // Align section links with the bottom edge of the navigation as it wraps.
+  const bar = document.querySelector('.topbar');
+  function alignBar() {
+    document.documentElement.style.setProperty('--bar-height', bar.offsetHeight + 'px');
+  }
+  alignBar();
+  if ('ResizeObserver' in window) new ResizeObserver(alignBar).observe(bar);
+
+  // The citations can be read and the media links opened even without JavaScript.
+  document.querySelectorAll('.bib .copy').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const source = button.previousElementSibling;
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = 'Selected for copying';
+      }
+      setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2400);
+    });
+  });
+  const media = {
+    valve: ['Dual-arm valve turning', 'The two arms approach a 10 cm cylinder, make contact and turn it. The target grip force was 1.5 N per arm.'],
+    tracking: ['Visual tracking in flight', 'The inset shows four markers through the onboard camera. The larger view shows the quadrotor following a moving ground vehicle.'],
+    landing: ['Autonomous landing simulation', 'The drone surveys the terrain from above to identify possible landing sites.'],
+    prototype: ['Dual-arm aerial manipulator', 'Two flexible arms mounted below the quadrotor bend as motors pull on their tendons.']
+  };
+  const viewer = document.querySelector('.media-view');
+  const movie = viewer.querySelector('video');
+  const photo = viewer.querySelector('img');
+  document.querySelectorAll('a[data-media]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const key = link.dataset.media;
+      const showPhoto = key === 'prototype';
+      viewer.querySelector('h3').textContent = media[key][0];
+      viewer.querySelector('p').textContent = media[key][1];
+      photo.hidden = !showPhoto;
+      movie.hidden = showPhoto;
+      if (showPhoto) photo.src = link.href;
+      else {
+        movie.poster = link.getAttribute('href').replace('.mp4','.jpg');
+        movie.src = link.href;
+      }
+      viewer.showModal();
+      if (!showPhoto) movie.play().catch(() => {});
+    });
+  });
+  viewer.querySelector('button').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => {
+    movie.pause();
+    movie.removeAttribute('src');
+    movie.load();
+  });
+</script>
+</body>
+</html>
